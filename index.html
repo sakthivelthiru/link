@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8fc">
+  <meta name="description" content="Check a link for common warning signs before you open it. Private link analysis runs in your browser.">
+  <title>Link Assurance — Check before you click</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scanner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="fixed-backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Link Assurance home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-name">Link Assurance<small>PRIVATE LINK CHECKER</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#scanner">Check a link</a>
+      <a href="#approach">How it works</a>
+    </nav>
+    <a class="nav-cta" href="#scanner"><span aria-hidden="true">●</span> FREE &amp; PRIVATE</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A CLEARER WAY TO CHECK LINKS</p>
+        <h1 id="hero-title">Not sure about a link?<span>Check it first.</span></h1>
+        <p class="hero-description">Paste a link from an email, message, or website. We’ll look for common warning signs without opening the link or sending it anywhere.</p>
+        <a class="hero-link" href="#scanner">Check a link <span aria-hidden="true">↓</span></a>
+        <div class="quick-steps" aria-label="How to check a link">
+          <div><span>1</span><p><strong>Copy</strong><small>the link you received</small></p></div>
+          <div><span>2</span><p><strong>Paste</strong><small>it into the checker</small></p></div>
+          <div><span>3</span><p><strong>Review</strong><small>the warning signs</small></p></div>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <img class="hero-photo" src="assets/security-hero.jpg" alt="A person using a payment card while working on a laptop" fetchpriority="high" decoding="async">
+        <figcaption class="photo-caption">
+          <span class="photo-check" aria-hidden="true">✓</span>
+          <span><strong>Pause before you share.</strong><small>Check the address before you trust it.</small></span>
+        </figcaption>
+        <span class="photo-tag"><span></span> THINK BEFORE YOU CLICK</span>
+      </figure>
+    </section>
+
+    <section class="scanner-section" id="scanner" aria-labelledby="scanner-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="section-number">01</span> THE LINK CHECKER</p>
+          <h2 id="scanner-title">Paste a link to get started</h2>
+          <p class="section-intro">We check the web address only. The website itself is never opened.</p>
+        </div>
+        <div class="privacy-pill"><span aria-hidden="true">✓</span> Your link stays on this device</div>
+      </div>
+
+      <div class="scanner-card">
+        <div class="mode-tabs" role="tablist" aria-label="Choose how many links to check">
+          <button class="mode-tab active" id="single-tab" type="button" role="tab" aria-selected="true" aria-controls="single-mode" data-mode="single">One link</button>
+          <button class="mode-tab" id="batch-tab" type="button" role="tab" aria-selected="false" aria-controls="batch-mode" data-mode="batch">Multiple links <span>UP TO 10</span></button>
+        </div>
+
+        <form id="scan-form" novalidate>
+          <div id="single-mode" class="input-mode" role="tabpanel" aria-labelledby="single-tab">
+            <label for="link-input">Link to check</label>
+            <p class="field-help">Paste the complete link below. You can include or leave out “https://”.</p>
+            <div class="link-input-wrap">
+              <span class="input-prefix" aria-hidden="true">↗</span>
+              <input id="link-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com/page" maxlength="2048">
+              <button id="paste-button" class="paste-button" type="button"><span aria-hidden="true">▣</span> Paste</button>
+            </div>
+            <p class="input-hint">Tip: long-press or right-click and choose “Copy link address”.</p>
+          </div>
+
+          <div id="batch-mode" class="input-mode" role="tabpanel" aria-labelledby="batch-tab" hidden>
+            <label for="batch-input">Links to check</label>
+            <p class="field-help">Paste up to 10 web addresses, with one link on each line.</p>
+            <textarea id="batch-input" rows="5" maxlength="24000" placeholder="https://example.com&#10;https://another-example.com"></textarea>
+            <p class="input-hint">Empty lines are ignored. Each link gets its own result.</p>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button class="analyze-button" type="submit"><span>Check this link</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          <p class="privacy-note"><span aria-hidden="true">●</span> Private check: your link is not uploaded, saved, or opened.</p>
+        </form>
+
+        <section id="single-result" class="result-panel" aria-live="polite" hidden>
+          <div class="result-overview" id="result-overview">
+            <div class="risk-gauge" id="risk-gauge"><span id="risk-score">0</span><small>WARNING<br>SCORE</small></div>
+            <div class="result-title-wrap">
+              <p class="result-kicker">YOUR LINK CHECK</p>
+              <h3 id="result-title"></h3>
+              <p id="result-summary" class="result-summary"></p>
+            </div>
+          </div>
+          <div class="result-grid">
+            <div class="result-detail">
+              <h4>What we noticed</h4>
+              <ul id="finding-list" class="finding-list"></ul>
+            </div>
+            <div class="result-detail anatomy-card">
+              <h4>About this address</h4>
+              <dl class="anatomy-list">
+                <div><dt>WEBSITE</dt><dd id="anatomy-domain"></dd></div>
+                <div><dt>CONNECTION</dt><dd id="anatomy-protocol"></dd></div>
+                <div><dt>PORT</dt><dd id="anatomy-port"></dd></div>
+                <div><dt>PAGE</dt><dd id="anatomy-path"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="action-strip">
+            <span class="action-icon" aria-hidden="true">!</span>
+            <p id="next-step"></p>
+          </div>
+          <p class="result-disclaimer">No obvious warning signs does not guarantee a website is safe. This checker uses URL patterns; it does not check live threat databases.</p>
+        </section>
+
+        <section id="batch-result" class="batch-result" aria-live="polite" hidden>
+          <div class="batch-heading"><h3>Your link check results</h3><span id="batch-count"></span></div>
+          <div id="batch-list" class="batch-list"></div>
+          <p class="result-disclaimer">These are pattern-based checks only. Links are not opened or checked against live threat databases.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="approach-heading">
+        <p class="eyebrow"><span class="section-number">02</span> SIMPLE STEPS, MORE CLARITY</p>
+        <h2 id="approach-title">What happens when I check a link?</h2>
+        <p class="section-intro">A quick explanation, so you know what to expect.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-number">STEP 1</span>
+          <h3>Paste the address</h3>
+          <p>Copy a link from a message or website and paste it into the checker above.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">STEP 2</span>
+          <h3>Review the signals</h3>
+          <p>See common warning signs, plus a simple breakdown of the website address.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">STEP 3</span>
+          <h3>Choose carefully</h3>
+          <p>If anything looks unexpected, don't enter passwords or payment details.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="truth-note">
+      <span class="truth-mark" aria-hidden="true">i</span>
+      <div><strong>Helpful, not a guarantee</strong><p>Link Assurance checks for common URL warning signs. For unexpected messages, confirm with the sender another way. When in doubt, don’t click.</p></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="./"><span class="footer-mark" aria-hidden="true">↗</span> LINK ASSURANCE</a>
+    <p>Look carefully. Browse confidently.</p>
+    <span>FREE &amp; PRIVATE</span>
+  </footer>
+</body>
+</html>
